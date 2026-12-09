@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  [INPUT]: 依赖 style.css 的版式与配色；依赖 art.js 暴露的 window.SugarQuayArt；依赖 app.js 向 #palette、#board 注入内容。
+  [OUTPUT]: 提供页面骨架：标题栏、工具面板容器 #palette、棋盘容器 #board、状态提示 #message、计数 #count。
+  [POS]: sugar-quay 的唯一入口。只放静态结构与脚本加载顺序（art → app），不含任何图形或交互逻辑；可由 file:// 直接打开。
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sugar Quay · 糖霜码头</title>
+  <meta name="description" content="Build your own gingerbread harbor: place a Bakery, a Candy Store and a Gingerbread Dock.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="title">
+      <h1>Sugar Quay</h1>
+      <p class="sub" lang="zh">糖霜码头 · 搭建你的姜饼港口</p>
+    </div>
+    <p class="count" id="count" aria-live="off">0 of 0 lots built</p>
+  </header>
+
+  <main class="stage">
+    <section class="dock-bar" aria-label="Tools">
+      <div class="palette" id="palette" role="radiogroup" aria-label="Building palette"></div>
+      <button type="button" class="clear" id="clear">
+        <span class="t-main">Clear all</span>
+        <span class="t-zh" lang="zh">清空</span>
+      </button>
+    </section>
+
+    <section class="harbor">
+      <div class="board-frame">
+        <div class="board" id="board" role="group" aria-label="Harbor board. Use arrow keys to move between lots, Enter or Space to build or remove."></div>
+        <div class="snow" aria-hidden="true"></div>
+      </div>
+      <p class="message" id="message" role="status" aria-live="polite">Pick a building, then tap a glowing lot.</p>
+      <p class="hint">Docks go on lots beside the water. Bakeries and Candy Stores go inland. 码头靠水，其余建在内陆。</p>
+    </section>
+  </main>
+
+  <noscript><p class="message">Sugar Quay needs JavaScript to build the harbor.</p></noscript>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
